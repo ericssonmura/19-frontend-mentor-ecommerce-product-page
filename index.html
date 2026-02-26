@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | E-commerce product page (including multiple enhancements)</title>
+  <link rel="stylesheet" href="main.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/carousel.js" defer></script>
+</head>
+
+<body>
+  <div class="layout">
+    <header class="primary-header">
+
+      <div class="header-inner">
+
+        <button type="button" class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+          <span class="visually-hidden">Menu</span>
+          <span class="nav-toggle__box" aria-hidden="true">
+            <span class="nav-toggle__inner"></span>
+          </span>
+        </button>
+
+        <!-- Cart popover -->
+        <div class="cart-popover" id="cart-popover" popover>
+          <div class="cart-title">Cart</div>
+          <div class="cart-content">
+            <p class="empty-msg">Your cart is empty.</p>
+          </div>
+        </div>
+
+        <a href="./" class="primary-header__logo" aria-label="Sneakers homepage logo">
+          <img src="images/logo.svg" alt="">
+        </a>
+
+        <nav id="primary-navigation" class="primary-navigation">
+          <ul class="primary-navigation__list">
+            <li class="primary-navigation__item active"><a href="#" class="primary-navigation__link"
+                aria-current="page">Collections</a></li>
+            <li class="primary-navigation__item"><a href="#" class="primary-navigation__link">Men</a></li>
+            <li class="primary-navigation__item"><a href="#" class="primary-navigation__link">Women</a></li>
+            <li class="primary-navigation__item"><a href="#" class="primary-navigation__link">About</a></li>
+            <li class="primary-navigation__item"><a href="#" class="primary-navigation__link">Contact</a></li>
+            <li class="active-indicator"></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="cart-toggle" popovertarget="cart-popover" popovertargetaction="toggle"
+            aria-label="View your shopping cart, 3 items inside">
+            <svg width="22" height="20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.925 3.641H3.863L3.61.816A.896.896 0 0 0 2.717 0H.897a.896.896 0 1 0 0 1.792h1l1.031 11.483c.073.828.52 1.726 1.291 2.336C2.83 17.385 4.099 20 6.359 20c1.875 0 3.197-1.87 2.554-3.642h4.905c-.642 1.77.677 3.642 2.555 3.642a2.72 2.72 0 0 0 2.717-2.717 2.72 2.72 0 0 0-2.717-2.717H6.365c-.681 0-1.274-.41-1.53-1.009l14.321-.842a.896.896 0 0 0 .817-.677l1.821-7.283a.897.897 0 0 0-.87-1.114ZM6.358 18.208a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm10.015 0a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm2.021-7.243-13.8.81-.57-6.341h15.753l-1.383 5.53Z"
+                fill="currentColor" fill-rule="nonzero" />
+            </svg>
+            <span class="cart-count" aria-hidden="true"></span>
+          </button>
+
+          <img src="images/image-avatar2.png" width="417" height="417" alt="User profile avatar" aria-hidden="true">
+        </div>
+
+      </div>
+
+    </header>
+
+    <div class="overlay"></div>
+
+    <!-- CAROUSEL -->
+    <main class="product-grid">
+      <section class="product-gallery" aria-label="Product gallery">
+
+        <div class="slider-container" aria-roledescription="carousel">
+
+          <ul class="slider-track" id="slider-track">
+            <li class="slider-slide" data-index="0" aria-roledescription="slide">
+              <img src="images/image-product-1.jpg" alt="Full side profile view of Fall Limited Edition Sneakers"
+                class="product-image" draggable="false">
+            </li>
+            <li class="slider-slide" data-index="1" aria-roledescription="slide">
+              <img src="images/image-product-2.jpg" alt="Three-quarter front view showing textures and laces"
+                class="product-image" draggable="false">
+            </li>
+            <li class="slider-slide" data-index="2" aria-roledescription="slide">
+              <img src="images/image-product-3.jpg" alt="Rear view focusing on the heel and sole construction"
+                class="product-image" draggable="false">
+            </li>
+            <li class="slider-slide" data-index="3" aria-roledescription="slide">
+              <img src="images/image-product-4.jpg" alt="Top-down view showing the interior and shoe tongue"
+                class="product-image" draggable="false">
+            </li>
+          </ul>
+
+          <div class="slider-controls">
+            <button class="slider-btn prev" aria-label="Previous image">
+              <svg width="12" height="18" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 1 3 9l8 8" stroke="currentColor" stroke-width="3" fill="none" fill-rule="evenodd" />
+              </svg>
+            </button>
+            <button class="slider-btn next" aria-label="Next image">
+              <svg width="13" height="18" xmlns="http://www.w3.org/2000/svg">
+                <path d="m2 1 8 8-8 8" stroke="currentColor" stroke-width="3" fill="none" fill-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="slider-indicators">
+            <button class="dot is-active" aria-label="Go to image 1" data-index="0"></button>
+            <button class="dot" aria-label="Go to image 2" data-index="1"></button>
+            <button class="dot" aria-label="Go to image 3" data-index="2"></button>
+            <button class="dot" aria-label="Go to image 4" data-index="3"></button>
+
+            <!-- <span class="indicator-separator"></span> -->
+
+            <!-- <button id="play-pause-btn" class="play-pause-btn" aria-label="Mettre en pause">
+              <svg class="icon-pause" width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
+                <rect x="1" y="1" width="3" height="10" rx="1" />
+                <rect x="6" y="1" width="3" height="10" rx="1" />
+              </svg>
+              <svg class="icon-play" width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
+                <path d="M1.5 1.5 L8.5 6 L1.5 10.5 Z" stroke-linejoin="round" />
+              </svg>
+            </button> -->
+          </div>
+
+        </div>
+
+        <div class="thumbnails-container">
+          <button type="button" class="thumbnail active" data-index="0" aria-label="Aller à l'image 1">
+            <img src="images/image-product-1-thumbnail.jpg" width="176" height="176"
+              alt="Thumbnail: Side profile"></button>
+
+          <button type="button" class="thumbnail" data-index="1" aria-label="Aller à l'image 2">
+            <img src="images/image-product-2-thumbnail.jpg" width="176" height="176"
+              alt="Thumbnail: Front angle"></button>
+
+          <button type="button" class="thumbnail" data-index="2" aria-label="Aller à l'image 3">
+            <img src="images/image-product-3-thumbnail.jpg" width="176" height="176"
+              alt="Thumbnail: Heel detail"></button>
+
+          <button type="button" class="thumbnail" data-index="3" aria-label="Aller à l'image 4">
+            <img src="images/image-product-4-thumbnail.jpg" width="176" height="176" alt="Thumbnail: Top view"></button>
+        </div>
+
+      </section>
+
+      <section class="product-info flow">
+
+        <p class="company-name">Sneaker Company</p>
+        <h1 class="product-title">Fall Limited Edition Sneakers</h1>
+        <p class="product-description">
+          These low-profile sneakers are your perfect casual wear companion. Featuring a
+          durable rubber outer sole, they’ll withstand everything the weather can offer.
+        </p>
+
+        <div class="price-wrapper">
+          <div class="price-group">
+            <span class="visually-hidden">Current price: </span>
+            <span class="price-current">$125.00</span>
+            <span class="price-discount">50%</span>
+          </div>
+          <span class="visually-hidden">Original price: </span>
+          <span class="price-original">$250.00</span>
+        </div>
+
+        <form class="product-actions" id="add-to-cart-form" novalidate>
+
+          <div class="quantity-control">
+            <button type="button" id="btn-minus" class="quantity-btn minus" aria-label="Decrease quantity">
+              <img src="images/icon-minus.svg" alt="" aria-hidden="true">
+            </button>
+
+            <span id="quantity-value" class="quantity-input" aria-live="polite">0</span>
+
+            <button type="button" id="btn-plus" class="quantity-btn plus" aria-label="Increase quantity">
+              <img src="images/icon-plus.svg" alt="" aria-hidden="true">
+            </button>
+          </div>
+
+          <button type="submit" class="btn-primary add-to-cart-btn">
+            <svg viewBox="0 0 22 20" width="22" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M20.925 3.641H3.863L3.61.816A.896.896 0 0 0 2.717 0H.897a.896.896 0 1 0 0 1.792h1l1.031 11.483c.073.828.52 1.726 1.291 2.336C2.83 17.385 4.099 20 6.359 20c1.875 0 3.197-1.87 2.554-3.642h4.905c-.642 1.77.677 3.642 2.555 3.642a2.72 2.72 0 0 0 2.717-2.717 2.72 2.72 0 0 0-2.717-2.717H6.365c-.681 0-1.274-.41-1.53-1.009l14.321-.842a.896.896 0 0 0 .817-.677l1.821-7.283a.897.897 0 0 0-.87-1.114ZM6.358 18.208a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm10.015 0a.926.926 0 0 1 0-1.85.926.926 0 0 1 0 1.85Zm2.021-7.243-13.8.81-.57-6.341h15.753l-1.383 5.53Z"
+                fill="currentColor" fill-rule="nonzero" />
+            </svg>
+            Add to cart
+          </button>
+
+        </form>
+
+        <div class="limit-warning-container">
+          <p id="limit-warning" class="limit-warning">Maximum 10 items per order</p>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <dialog id="lightbox-dialog" class="lightbox" aria-label="Enlarged product image">
+
+    <div class="lightbox-inner">
+
+      <button type="button" class="lightbox-close" popovertarget="lightbox-dialog" popovertargetaction="hide"
+        aria-label="Close modal">
+        <svg width="14" height="15" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="m11.596.782 2.122 2.122L9.12 7.499l4.597 4.597-2.122 2.122L7 9.62l-4.595 4.597-2.122-2.122L4.878 7.5.282 2.904 2.404.782l4.595 4.596L11.596.782Z"
+            fill="currentColor" fill-rule="evenodd" />
+        </svg>
+      </button>
+
+      <div class="lightbox-carousel">
+        <button class="slider-btn prev" aria-label="Previous image">
+          <svg width="12" height="18" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 1 3 9l8 8" stroke="currentColor" stroke-width="3" fill="none" fill-rule="evenodd" />
+          </svg>
+        </button>
+
+        <img src="images/image-product-1.jpg" alt="Detailed product view" class="lightbox-main-img">
+
+        <button class="slider-btn next" aria-label="Next image">
+          <svg width="13" height="18" xmlns="http://www.w3.org/2000/svg">
+            <path d="m2 1 8 8-8 8" stroke="currentColor" stroke-width="3" fill="none" fill-rule="evenodd" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-thumbnails">
+        <button type="button" class="thumbnail active" data-index="0">
+          <img src="images/image-product-1-thumbnail.jpg" alt="Thumbnail 1">
+        </button>
+        <button type="button" class="thumbnail" data-index="1">
+          <img src="images/image-product-2-thumbnail.jpg" alt="Thumbnail 2">
+        </button>
+        <button type="button" class="thumbnail" data-index="2">
+          <img src="images/image-product-3-thumbnail.jpg" alt="Thumbnail 3">
+        </button>
+        <button type="button" class="thumbnail" data-index="3">
+          <img src="images/image-product-4-thumbnail.jpg" alt="Thumbnail 4">
+        </button>
+      </div>
+
+    </div>
+  </dialog>
+
+</body>
+
+</html>
